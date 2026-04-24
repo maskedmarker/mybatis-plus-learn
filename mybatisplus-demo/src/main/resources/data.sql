@@ -1,0 +1,3 @@
+INSERT INTO user (name, age, email, create_time, update_time) VALUES ('张三', 25, 'zhangsan@example.com', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO user (name, age, email, create_time, update_time) VALUES ('李四', 30, 'lisi@example.com', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO user (name, age, email, create_time, update_time) VALUES ('王五', 28, 'wangwu@example.com', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
