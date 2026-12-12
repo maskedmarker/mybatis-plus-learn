@@ -5,7 +5,7 @@ mybatis-plus使用时,不要同时启用mybatis的auto-config功能🎯🎯🎯�
 因为mybatis-plus对mybatis的核心类做了扩展.
 MybatisSqlSessionFactoryBean(扩展了mybatis的SqlSessionFactoryBean)
 MybatisConfiguration(扩展了mybatis的Configuration)
-MybatisMapperRegistry(扩展了mybatis的MapperRegistry)
+MybatisMapperRegistry(扩展了mybatis的MapperRegistry) 🎯🎯🎯🎯👈👈👈👈
 
 
 MybatisSqlSessionFactoryBean修改方法 buildSqlSessionFactory() 
