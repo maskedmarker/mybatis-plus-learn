@@ -1,16 +1,29 @@
 
 ```text
-mybatis-plus使用时,不要同时启用mybatis的auto-config功能
+mybatis-plus使用时,不要同时启用mybatis的auto-config功能🎯🎯🎯🎯🎯🎯
+
+因为mybatis-plus对mybatis的核心类做了扩展.
+MybatisSqlSessionFactoryBean(扩展了mybatis的SqlSessionFactoryBean)
+MybatisConfiguration(扩展了mybatis的Configuration)
+MybatisMapperRegistry(扩展了mybatis的MapperRegistry)
+
+
+MybatisSqlSessionFactoryBean修改方法 buildSqlSessionFactory() 
+    加载自定义MybatisXmlConfigBuilder,
+    移除 sqlSessionFactoryBuilder 属性,强制使用 `new MybatisSqlSessionFactoryBuilder()`
+    
+MybatisXmlConfigBuilder    
 ```
 
 ```java
 public class MybatisPlusAutoConfiguration implements InitializingBean {
 
     
-    // 自定义了mybatis的SqlSessionFactory
+    // 自定义扩展了的mybatis的SqlSessionFactory
     @Bean
     @ConditionalOnMissingBean
     public SqlSessionFactory sqlSessionFactory(DataSource dataSource) throws Exception {
+        // MybatisSqlSessionFactoryBean(扩展了mybatis的SqlSessionFactoryBean)🎯🎯🎯
         MybatisSqlSessionFactoryBean factory = new MybatisSqlSessionFactoryBean();
         // ...
         applyConfiguration(factory);  // 这里还使用了MybatisConfiguration(扩展了mybatis的Configuration)
